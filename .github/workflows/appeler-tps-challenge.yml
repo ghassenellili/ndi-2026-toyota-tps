@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "X-Mind"
+      identity-hash: "64d96ed6233b3e1a8d7879703ee7d9bd70d868250e99d07921d1fdb3e84ac0fb"
+      sonar-org: "ghassenellili"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
