@@ -1,0 +1,13 @@
+title = "TPS Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore build artifacts, dependencies, and non-sensitive template file"
+paths = [
+  '''^node_modules/''',
+  '''^dist/''',
+  '''^coverage/''',
+  '''^\.env\.example$''',
+]

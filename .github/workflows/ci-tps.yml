@@ -1,0 +1,120 @@
+name: TPS Quality Gate (CI/CD)
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - "feat/**"
+      - "fix/**"
+      - "test/**"
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  # ============================================================================
+  # ÉTAPE 1 — Jidoka : Linter & Analyse Statique Stricte (0 warning toléré)
+  # ============================================================================
+  lint-and-static-analysis:
+    name: "1. Jidoka — Lint & Static Analysis"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install clean dependencies
+        run: npm ci
+
+      - name: Run ESLint in strict mode (0 warnings allowed)
+        run: npm run lint
+
+      - name: Run TypeScript strict type-checking
+        run: npm run typecheck
+
+      - name: Verify production build
+        run: npm run build
+
+  # ============================================================================
+  # ÉTAPE 2 — Kaizen : Tests Unitaires & Rapport de Couverture (100% requis)
+  # ============================================================================
+  unit-tests-and-coverage:
+    name: "2. Kaizen — Unit Tests & Coverage"
+    needs: lint-and-static-analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install clean dependencies
+        run: npm ci
+
+      - name: Run unit tests with strict coverage thresholds
+        run: npm run test:coverage
+
+      - name: Upload coverage report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 14
+
+  # ============================================================================
+  # ÉTAPE 3 — DevSecOps : Audit des Dépendances & Détection de Secrets
+  # ============================================================================
+  security-and-secrets:
+    name: "3. DevSecOps — Security Audit & Gitleaks"
+    needs: unit-tests-and-coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout full repository history for secret scanning
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Audit npm dependencies for known vulnerabilities
+        run: npm audit --audit-level=moderate
+
+      - name: Install Gitleaks CLI
+        env:
+          GITLEAKS_VERSION: "8.24.2"
+        run: |
+          mkdir -p "${RUNNER_TEMP}/bin"
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "${RUNNER_TEMP}/gitleaks.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/gitleaks.tar.gz" -C "${RUNNER_TEMP}/bin" gitleaks
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+          "${RUNNER_TEMP}/bin/gitleaks" version
+
+      - name: Scan git history and workspace for exposed secrets
+        run: |
+          gitleaks git --config .gitleaks.toml --no-banner --redact --verbose .
+          gitleaks dir --config .gitleaks.toml --no-banner --redact --verbose .
