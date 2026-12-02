@@ -1,0 +1,39 @@
+{
+  "name": "projet-toyota-tps",
+  "version": "0.1.0",
+  "description": "Usine logicielle inspirée du Toyota Production System (Jidoka, Kaizen, Quality Gate strict, DevSecOps)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "security:audit": "npm audit --audit-level=moderate",
+    "quality-gate": "npm run lint && npm run typecheck && npm run test:coverage && npm run build"
+  },
+  "keywords": [
+    "tps",
+    "jidoka",
+    "kaizen",
+    "devsecops",
+    "quality-gate",
+    "nuit-de-l-info"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
