@@ -40,7 +40,7 @@ jobs:
           cache: "npm"
 
       - name: Install clean dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run ESLint in strict mode (0 warnings allowed)
         run: npm run lint
@@ -70,7 +70,7 @@ jobs:
           cache: "npm"
 
       - name: Install clean dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run unit tests with strict coverage thresholds
         run: npm run test:coverage
@@ -110,7 +110,7 @@ jobs:
           GITLEAKS_VERSION: "8.24.2"
         run: |
           mkdir -p "${RUNNER_TEMP}/bin"
-          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "${RUNNER_TEMP}/gitleaks.tar.gz"
+          curl --proto '=https' --tlsv1.2 -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "${RUNNER_TEMP}/gitleaks.tar.gz"
           tar -xzf "${RUNNER_TEMP}/gitleaks.tar.gz" -C "${RUNNER_TEMP}/bin" gitleaks
           echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
           "${RUNNER_TEMP}/bin/gitleaks" version
