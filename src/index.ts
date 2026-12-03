@@ -48,6 +48,16 @@ export {
   MuseumCuratorService,
   type MuseumDecadeStart,
 } from './services/museum/museum-curator.service.js';
+export {
+  TimeCapsuleGuestbook,
+  validateTimeCapsuleEntry,
+  type TimeCapsuleEntry,
+} from './domain/museum/time-capsule-guestbook.js';
+export { parseVisitorExhibitSubmission } from './interface/museum/exhibit-submission.validator.js';
+export {
+  computeMuseumAnalytics,
+  type MuseumAnalyticsReport,
+} from './services/museum/museum-analytics.service.js';
 
 import { AndonController } from './interface/andon-controller.js';
 import { loadEnvironmentConfig } from './interface/env-config.js';
