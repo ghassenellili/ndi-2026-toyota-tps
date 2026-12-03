@@ -63,6 +63,9 @@ npm install
 # Exécuter la démonstration
 npm start
 
+# Générer un aperçu HTML accessible du Musée
+npm run build:museum
+
 # Vérifier toute la Quality Gate locale (Lint 0 warning + Types + Coverage 100% + Build)
 npm run quality-gate
 ```
