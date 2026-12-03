@@ -26,6 +26,8 @@ export {
   loadEnvironmentConfig,
   type AppEnvironmentConfig,
 } from './interface/env-config.js';
+export { parseInspectionMetricsPayload } from './interface/metrics-validator.js';
+export { runDemoSession } from './interface/demo-session.js';
 
 import { AndonController } from './interface/andon-controller.js';
 import { loadEnvironmentConfig } from './interface/env-config.js';
