@@ -29,6 +29,26 @@ export {
 export { parseInspectionMetricsPayload } from './interface/metrics-validator.js';
 export { runDemoSession } from './interface/demo-session.js';
 
+export {
+  MAX_MUSEUM_YEAR,
+  MIN_MUSEUM_YEAR,
+  validateExhibit,
+  type AccessibilityFeature,
+  type ExhibitionDurationType,
+  type HumanityExhibit,
+  type ThematicHall,
+} from './domain/museum/exhibit.js';
+export {
+  buildGuidedTour,
+  type GuidedTourPlan,
+  type GuidedTourPreferences,
+} from './domain/museum/guided-tour.js';
+export {
+  CURATED_2046_EXHIBITS,
+  MuseumCuratorService,
+  type MuseumDecadeStart,
+} from './services/museum/museum-curator.service.js';
+
 import { AndonController } from './interface/andon-controller.js';
 import { loadEnvironmentConfig } from './interface/env-config.js';
 import { InMemoryInspectionRepository } from './services/in-memory-inspection.repository.js';
