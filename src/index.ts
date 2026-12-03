@@ -58,6 +58,15 @@ export {
   computeMuseumAnalytics,
   type MuseumAnalyticsReport,
 } from './services/museum/museum-analytics.service.js';
+export { escapeHtml } from './interface/museum/html-escape.js';
+export {
+  formatAccessibilityLabel,
+  formatHallLabel,
+} from './interface/museum/hall-presenter.js';
+export {
+  renderMuseumPageHtml,
+  type MuseumRenderOptions,
+} from './interface/museum/museum-page.renderer.js';
 
 import { AndonController } from './interface/andon-controller.js';
 import { loadEnvironmentConfig } from './interface/env-config.js';
