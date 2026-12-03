@@ -83,6 +83,11 @@ export {
   type MuseumRouterRequest,
   type MuseumRouterResponse,
 } from './interface/museum/museum-router.js';
+export {
+  buildDecadeTimelineSummary,
+  type DecadeTimelineBucket,
+} from './domain/museum/museum-timeline.js';
+export { buildMuseumHtmlSnapshot } from './interface/museum/museum-site-builder.js';
 
 import { AndonController } from './interface/andon-controller.js';
 import { loadEnvironmentConfig } from './interface/env-config.js';
