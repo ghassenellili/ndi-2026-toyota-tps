@@ -67,6 +67,22 @@ export {
   renderMuseumPageHtml,
   type MuseumRenderOptions,
 } from './interface/museum/museum-page.renderer.js';
+export {
+  CURATED_2046_QUIZ,
+  evaluateMuseumQuiz,
+  type MuseumQuizQuestion,
+  type MuseumQuizResult,
+  type QuizAnswerSubmission,
+} from './domain/museum/museum-quiz.js';
+export {
+  searchMuseumExhibits,
+  type MuseumSearchCriteria,
+} from './services/museum/museum-search.service.js';
+export {
+  MuseumRouter,
+  type MuseumRouterRequest,
+  type MuseumRouterResponse,
+} from './interface/museum/museum-router.js';
 
 import { AndonController } from './interface/andon-controller.js';
 import { loadEnvironmentConfig } from './interface/env-config.js';
